@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --accent-chakra: #FF4D00;
+  --accent-kurama: #FFD700;
+  --ui-border: #2a2a2a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent-chakra: var(--accent-chakra);
+  --color-accent-kurama: var(--accent-kurama);
+  --color-ui-border: var(--ui-border);
+  --font-orbitron: var(--font-orbitron);
+  --font-rajdhani: var(--font-rajdhani);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+.hud-glass {
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chakra-glare {
+  box-shadow: 0 0 50px var(--accent-chakra);
+}
+
+.cinematic-grain {
+  position: fixed;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 50;
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-5%, -10%);
+  }
+
+  20% {
+    transform: translate(-15%, 5%);
+  }
+
+  30% {
+    transform: translate(7%, -25%);
+  }
+
+  40% {
+    transform: translate(-5%, 25%);
+  }
+
+  50% {
+    transform: translate(-15%, 10%);
+  }
+
+  60% {
+    transform: translate(15%, 0%);
+  }
+
+  70% {
+    transform: translate(0%, 15%);
+  }
+
+  80% {
+    transform: translate(3%, 35%);
+  }
+
+  90% {
+    transform: translate(-10%, 10%);
+  }
+}
+
+@keyframes glitch {
+  0% {
+    clip-path: inset(80% 0 1% 0);
+    transform: translate(-5px, -5px);
+  }
+
+  20% {
+    clip-path: inset(20% 0 50% 0);
+    transform: translate(5px, 5px);
+  }
+
+  40% {
+    clip-path: inset(50% 0 20% 0);
+    transform: translate(-5px, 5px);
+  }
+
+  60% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(5px, -5px);
+  }
+
+  80% {
+    clip-path: inset(40% 0 40% 0);
+    transform: translate(-5px, -5px);
+  }
+
+  100% {
+    clip-path: inset(80% 0 1% 0);
+    transform: translate(5px, 5px);
+  }
+}
+
+.text-glitch {
+  text-shadow: 2px 0 #ff0000, -2px 0 #00ffff;
+}
+
+.chakra-pulse {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, var(--accent-chakra) 0%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 0.15;
+    transform: scale(1.2);
+  }
+}
